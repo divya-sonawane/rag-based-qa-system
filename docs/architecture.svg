@@ -1,0 +1,74 @@
+<svg width="680" height="720" viewBox="0 0 680 720" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>RAG System Architecture</title>
+  <style>
+    text { font-family: sans-serif; fill: #2C2C2A; }
+    .label { font-size: 12px; fill: #5F5E5A; }
+    .title { font-size: 13px; font-weight: 600; }
+    .section { font-size: 11px; fill: #888780; font-weight: 500; letter-spacing: .05em; }
+    rect { stroke-width: 1; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#73726c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="680" height="720" fill="#FAFAF8"/>
+  <!-- Section labels -->
+  <text class="section" x="40" y="30">INGESTION PIPELINE</text>
+  <text class="section" x="40" y="400">QUERY PIPELINE</text>
+  <!-- Ingestion -->
+  <rect x="40" y="44" width="130" height="48" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+  <text class="title" x="105" y="66" text-anchor="middle">Client</text>
+  <text class="label" x="105" y="82" text-anchor="middle">POST /documents/upload</text>
+  <line x1="170" y1="68" x2="208" y2="68" stroke="#73726c" marker-end="url(#arrow)"/>
+  <rect x="210" y="44" width="120" height="48" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text class="title" x="270" y="66" text-anchor="middle">FastAPI</text>
+  <text class="label" x="270" y="82" text-anchor="middle">Rate limit · validate</text>
+  <line x1="330" y1="68" x2="368" y2="68" stroke="#73726c" marker-end="url(#arrow)"/>
+  <rect x="370" y="44" width="130" height="48" rx="8" fill="#FAEEDA" stroke="#854F0B"/>
+  <text class="title" x="435" y="66" text-anchor="middle">Async Worker</text>
+  <text class="label" x="435" y="82" text-anchor="middle">asyncio queue</text>
+  <line x1="435" y1="92" x2="435" y2="130" stroke="#73726c" marker-end="url(#arrow)"/>
+  <rect x="370" y="132" width="130" height="48" rx="8" fill="#F1EFE8" stroke="#5F5E5A"/>
+  <text class="title" x="435" y="154" text-anchor="middle">Parser</text>
+  <text class="label" x="435" y="170" text-anchor="middle">PDF · TXT · MD</text>
+  <line x1="435" y1="180" x2="435" y2="218" stroke="#73726c" marker-end="url(#arrow)"/>
+  <rect x="370" y="220" width="130" height="48" rx="8" fill="#F1EFE8" stroke="#5F5E5A"/>
+  <text class="title" x="435" y="242" text-anchor="middle">Chunker</text>
+  <text class="label" x="435" y="258" text-anchor="middle">512 tok · 64 overlap</text>
+  <line x1="435" y1="268" x2="435" y2="306" stroke="#73726c" marker-end="url(#arrow)"/>
+  <rect x="370" y="308" width="130" height="48" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+  <text class="title" x="435" y="330" text-anchor="middle">Embedder</text>
+  <text class="label" x="435" y="346" text-anchor="middle">all-MiniLM-L6-v2</text>
+  <line x1="435" y1="356" x2="435" y2="386" stroke="#73726c" marker-end="url(#arrow)"/>
+  <!-- Vector Store -->
+  <rect x="290" y="388" width="290" height="56" rx="10" fill="#FAECE7" stroke="#993C1D" stroke-width="1.5"/>
+  <text class="title" x="435" y="413" text-anchor="middle">FAISS Vector Store</text>
+  <text class="label" x="435" y="432" text-anchor="middle">IndexFlatIP · cosine similarity · persisted to disk</text>
+  <!-- Query pipeline -->
+  <rect x="40" y="500" width="130" height="48" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+  <text class="title" x="105" y="522" text-anchor="middle">Client</text>
+  <text class="label" x="105" y="538" text-anchor="middle">POST /query</text>
+  <line x1="170" y1="524" x2="208" y2="524" stroke="#73726c" marker-end="url(#arrow)"/>
+  <rect x="210" y="500" width="120" height="48" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text class="title" x="270" y="522" text-anchor="middle">FastAPI</text>
+  <text class="label" x="270" y="538" text-anchor="middle">Pydantic validate</text>
+  <line x1="330" y1="524" x2="368" y2="524" stroke="#73726c" marker-end="url(#arrow)"/>
+  <rect x="370" y="500" width="130" height="48" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+  <text class="title" x="435" y="522" text-anchor="middle">Embed query</text>
+  <text class="label" x="435" y="538" text-anchor="middle">384-dim vector</text>
+  <line x1="435" y1="500" x2="435" y2="444" stroke="#73726c" marker-end="url(#arrow)"/>
+  <path d="M390 444 L290 570" fill="none" stroke="#73726c" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="210" y="574" width="150" height="48" rx="8" fill="#F1EFE8" stroke="#5F5E5A"/>
+  <text class="title" x="285" y="596" text-anchor="middle">Top-K Chunks</text>
+  <text class="label" x="285" y="612" text-anchor="middle">threshold filter</text>
+  <line x1="210" y1="598" x2="172" y2="598" stroke="#73726c" marker-end="url(#arrow)"/>
+  <rect x="40" y="574" width="130" height="48" rx="8" fill="#FAEEDA" stroke="#854F0B"/>
+  <text class="title" x="105" y="596" text-anchor="middle">Claude API</text>
+  <text class="label" x="105" y="612" text-anchor="middle">RAG answer gen</text>
+  <line x1="105" y1="574" x2="105" y2="548" stroke="#73726c" marker-end="url(#arrow)"/>
+  <rect x="558" y="574" width="110" height="48" rx="8" fill="#EAF3DE" stroke="#3B6D11"/>
+  <text class="title" x="613" y="596" text-anchor="middle">Metrics</text>
+  <text class="label" x="613" y="612" text-anchor="middle">metrics.jsonl</text>
+  <line x1="580" y1="444" x2="613" y2="574" stroke="#73726c" stroke-width="0.8" stroke-dasharray="4 4"/>
+</svg>
